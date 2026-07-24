@@ -1,6 +1,5 @@
-# 365 Interactive Growth Concepts
-
 <div align="center">
+# 365 Interactive Growth Concepts
 
 **Two mobile-first campaign concepts built to move users from curiosity to one clear action.**
 
@@ -39,9 +38,9 @@ The project is built with HTML, modern CSS and Vanilla JavaScript. It has no fra
 
 ### Available routes
 
-| Experience | Default | Variant A | Variant B |
-| --- | --- | --- | --- |
-| ⚽ Crowd Call | [Open](https://365-assignment.vercel.app/sports/) | [Open A](https://365-assignment.vercel.app/sports/?variant=A) | [Open B](https://365-assignment.vercel.app/sports/?variant=B) |
+| Experience      | Default                                           | Variant A                                                     | Variant B                                                     |
+| --------------- | ------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
+| ⚽ Crowd Call   | [Open](https://365-assignment.vercel.app/sports/) | [Open A](https://365-assignment.vercel.app/sports/?variant=A) | [Open B](https://365-assignment.vercel.app/sports/?variant=B) |
 | 🎰 Diamond Drop | [Open](https://365-assignment.vercel.app/casino/) | [Open A](https://365-assignment.vercel.app/casino/?variant=A) | [Open B](https://365-assignment.vercel.app/casino/?variant=B) |
 
 Variant A is used when the URL parameter is missing or invalid.
@@ -50,9 +49,9 @@ Variant A is used when the URL parameter is missing or invalid.
 
 ## ✨ The Concepts
 
-| ⚽ Crowd Call | 🎰 Diamond Drop |
-| --- | --- |
-| <img src="assets/images/matchday.webp" alt="Crowd Call sports concept preview" width="520"> | <img src="assets/images/casino.webp" alt="Diamond Drop casino concept preview" width="520"> |
+| ⚽ Crowd Call                                                                                 | 🎰 Diamond Drop                                                                                         |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| <img src="assets/images/matchday.webp" alt="Crowd Call sports concept preview" width="520">   | <img src="assets/images/casino.webp" alt="Diamond Drop casino concept preview" width="520">             |
 | Predict the match, reveal the crowd split and discover whether the call follows the majority. | Take one free spin, watch each reel lock into place and reveal the reward behind the final combination. |
 
 ### ⚽ Crowd Call
@@ -125,15 +124,15 @@ The full research notes are available in [`docs/research-notes.md`](docs/researc
 
 ## ⚙️ Technical Approach
 
-| Area | Implementation |
-| --- | --- |
-| **Content** | Headlines, teams, badges, percentages, symbols, outcomes, rewards and CTA data come from [`config.json`](config.json). |
-| **State** | Both concepts use explicit loading, ready, active, completed and error states. |
-| **Loading** | Configuration loading and the required 1.5-second delay run in parallel. |
-| **A/B test** | `?variant=A` and `?variant=B` change only the headline, leaving one clear test variable. |
-| **Protection** | The first valid action locks the controls and prevents repeated sequences or duplicate results. |
-| **Measurement** | Important actions are pushed to `window.dataLayer` for later analytics integration. |
-| **Motion** | Animations rely mainly on `transform` and `opacity`, with reduced-motion support. |
+| Area            | Implementation                                                                                                         |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **Content**     | Headlines, teams, badges, percentages, symbols, outcomes, rewards and CTA data come from [`config.json`](config.json). |
+| **State**       | Both concepts use explicit loading, ready, active, completed and error states.                                         |
+| **Loading**     | Configuration loading and the required 1.5-second delay run in parallel.                                               |
+| **A/B test**    | `?variant=A` and `?variant=B` change only the headline, leaving one clear test variable.                               |
+| **Protection**  | The first valid action locks the controls and prevents repeated sequences or duplicate results.                        |
+| **Measurement** | Important actions are pushed to `window.dataLayer` for later analytics integration.                                    |
+| **Motion**      | Animations rely mainly on `transform` and `opacity`, with reduced-motion support.                                      |
 
 ### Dynamic configuration
 
@@ -192,14 +191,14 @@ State checks prevent:
 
 Local Lighthouse audits were run on **24 July 2026** before deployment, after the final responsive pass.
 
-| Page | Mode | Performance | Accessibility | Best Practices | SEO |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Entry | Mobile | **96** | **100** | **100** | **100** |
-| Entry | Desktop | **100** | **100** | **100** | **100** |
-| Sports | Mobile | **96** | **100** | **100** | **100** |
-| Sports | Desktop | **100** | **100** | **100** | **100** |
-| Casino | Mobile | **100** | **100** | **100** | **100** |
-| Casino | Desktop | **100** | **100** | **100** | **100** |
+| Page   | Mode    | Performance | Accessibility | Best Practices |     SEO |
+| ------ | ------- | ----------: | ------------: | -------------: | ------: |
+| Entry  | Mobile  |      **96** |       **100** |        **100** | **100** |
+| Entry  | Desktop |     **100** |       **100** |        **100** | **100** |
+| Sports | Mobile  |      **96** |       **100** |        **100** | **100** |
+| Sports | Desktop |     **100** |       **100** |        **100** | **100** |
+| Casino | Mobile  |     **100** |       **100** |        **100** | **100** |
+| Casino | Desktop |     **100** |       **100** |        **100** | **100** |
 
 ---
 
