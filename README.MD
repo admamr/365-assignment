@@ -1,5 +1,6 @@
-<div align="center">
 # 365 Interactive Growth Concepts
+
+<div align="center">
 
 **Two mobile-first campaign concepts built to move users from curiosity to one clear action.**
 
