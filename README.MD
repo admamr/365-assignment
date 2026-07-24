@@ -1,164 +1,211 @@
 # 365 Interactive Growth Concepts
 
-Two mobile-first campaign concepts built for the Growth Product Builder home assignment:
+<div align="center">
+
+**Two mobile-first campaign concepts built to move users from curiosity to one clear action.**
+
+![HTML](https://img.shields.io/badge/HTML5-Semantic-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS3-Responsive-663399?style=flat-square&logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=111)
+![Mobile First](https://img.shields.io/badge/Design-Mobile--first-22C55E?style=flat-square)
+![No Frameworks](https://img.shields.io/badge/Dependencies-None-111827?style=flat-square)
+
+[Live Demo](#-live-demo) · [Concepts](#-the-concepts) · [Research](#-research-and-product-direction) · [Technical Approach](#-technical-approach) · [Lighthouse](#-lighthouse-results)
+
+</div>
+
+---
+
+## 👋 Overview
+
+This project was created for the **Growth Product Builder home assignment**.
+
+It contains two short interactive experiences:
 
 - **Crowd Call** — a match prediction that turns one pick into a crowd verdict.
 - **Diamond Drop** — a one-spin slot experience with staggered reels and an instant reward reveal.
 
-The project uses HTML, modern CSS and Vanilla JavaScript only. There are no frameworks, external animation libraries, package dependencies or external fonts.
-
-## Live Demo
-
-Add the production URL here before submission.
-
-## Routes and A/B Variants
+Both concepts use the same focused journey:
 
 ```text
-/sports/
-/sports/?variant=A
-/sports/?variant=B
-
-/casino/
-/casino/?variant=A
-/casino/?variant=B
+Clear hook → One action → Short anticipation → Visual result → One CTA
 ```
 
-Variant A is the default when the parameter is missing or invalid.
+The project is built with HTML, modern CSS and Vanilla JavaScript. It has no framework, package dependency, external font or animation library.
+
+## 🔗 Live Demo
+
+> The production URL will be added here before submission.
+
+### Available routes
+
+| Experience | Default | Variant A | Variant B |
+| --- | --- | --- | --- |
+| ⚽ Crowd Call | [`/sports/`](sports/) | `/sports/?variant=A` | `/sports/?variant=B` |
+| 🎰 Diamond Drop | [`/casino/`](casino/) | `/casino/?variant=A` | `/casino/?variant=B` |
+
+Variant A is used when the URL parameter is missing or invalid.
 
 ---
 
-## Concepts
+## ✨ The Concepts
 
-### Crowd Call
+| ⚽ Crowd Call | 🎰 Diamond Drop |
+| --- | --- |
+| <img src="assets/images/matchday.webp" alt="Crowd Call sports concept preview" width="520"> | <img src="assets/images/casino.webp" alt="Diamond Drop casino concept preview" width="520"> |
+| Predict the match, reveal the crowd split and discover whether the call follows the majority. | Take one free spin, watch each reel lock into place and reveal the reward behind the final combination. |
 
-The user predicts one match outcome: Real Madrid, Draw or Manchester City.
+### ⚽ Crowd Call
 
-The first selection locks the controls and starts a short “Reading the crowd” sequence. A result modal then compares the prediction with the audience percentages and labels it either **With the crowd** or **Against the crowd** before presenting one CTA.
+The user predicts one outcome: **Real Madrid**, **Draw** or **Manchester City**.
 
-### Diamond Drop
+Once a choice is made, the controls lock and a short “Reading the crowd” sequence begins. The result opens in a focused modal that compares the pick with the audience percentages and labels it either **With the crowd** or **Against the crowd**.
+
+```text
+Choose an outcome
+        ↓
+Read the crowd
+        ↓
+Reveal the verdict
+        ↓
+View the match offer
+```
+
+**Why this direction:** match predictions are already familiar to sports users. The added crowd verdict gives the choice a stronger payoff without making the interaction harder to understand.
+
+### 🎰 Diamond Drop
 
 The user receives one free spin on a three-reel slot machine.
 
-The Spin control locks immediately, Credits and Bet move into their active states, and the three reels stop at staggered intervals. The final combination maps to a reward in `config.json`. The result modal repeats the winning symbols, displays the reward and presents one CTA.
+The Spin control locks immediately. Credits and Bet move into their active states, then the reels stop at staggered intervals. The final combination maps to a configured reward and opens a result modal with one CTA.
 
-The interaction can run only once per page load.
+```text
+Start one free spin
+        ↓
+Watch the reels settle
+        ↓
+Reveal the reward
+        ↓
+Claim the reward
+```
+
+**Why this direction:** the spin mechanic is instantly recognizable. Staggered reel stops create anticipation and a clear visual payoff without requiring a heavy game engine or multiple rounds.
+
+Each interaction can be completed only once per page load.
 
 ---
 
-## Strategy & Competitors
+## 🔍 Research and Product Direction
 
-I reviewed Sportsbook prediction products, free-to-play sports games and Casino reward mechanics. The main references were:
+I reviewed sportsbook prediction products, free-to-play sports games and casino reward mechanics. I focused on the first interaction, the amount of friction before participation and the transition from engagement to conversion.
 
-### Sports
+### Sports references
 
 - [DraftKings Free-to-Play Pools](https://support.draftkings.com/dk/en-us/what-is-a-free-to-play-pool?id=kb_article_view&sysparm_article=KB0010555)
 - [FanDuel Predicts](https://www.fanduel.com/predicts)
 - [BetMGM Penalty Kick Shootout](https://sports.betmgm.com/en/blog/betmgms-free-to-play-penalty-kick-shootout-win-daily-prizes-bm03/)
 - [365Scores](https://www.365scores.com/)
 
-### Casino
+### Casino references
 
 - [888casino Daily Wish](https://www.888casino.com/promotions/dailywishgame-ie/)
 - [FanDuel Reward Machine](https://www.fanduel.com/research/theduel/fanduel-casino-promo-reward-machine-01gf1mennx1s/)
 - [Ladbrokes Instant Spins](https://sports.ladbrokes.com/promotions/details/100)
 - [Coral Rewards Grabber](https://www.coral.co.uk/en/sports/promotions/details/rewardsgrabber)
 
-The clearest pattern was:
+The strongest experiences shared three qualities:
 
-```text
-Clear hook
-→ One understandable action
-→ Short anticipation
-→ Visual result
-→ One CTA
-```
+1. The value was clear before the interaction.
+2. Participation required one understandable action.
+3. The result led naturally to one next step.
 
-Crowd Call keeps the familiar match-prediction format but gives the choice a stronger ending. Instead of placing percentages directly below the buttons, it uses a short reveal and a focused verdict modal.
-
-Diamond Drop uses a familiar slot-machine action so the user immediately knows what to do. The staggered reels, changing readouts and final reward modal create a complete interaction without adding progression rules, multiple rounds or a heavy game engine.
-
-Detailed notes are available in [`docs/research-notes.md`](docs/research-notes.md).
+The full research notes are available in [`docs/research-notes.md`](docs/research-notes.md).
 
 ---
 
-## Technical Approach
+## ⚙️ Technical Approach
 
-### Dynamic Content
+| Area | Implementation |
+| --- | --- |
+| **Content** | Headlines, teams, badges, percentages, symbols, outcomes, rewards and CTA data come from [`config.json`](config.json). |
+| **State** | Both concepts use explicit loading, ready, active, completed and error states. |
+| **Loading** | Configuration loading and the required 1.5-second delay run in parallel. |
+| **A/B test** | `?variant=A` and `?variant=B` change only the headline, leaving one clear test variable. |
+| **Protection** | The first valid action locks the controls and prevents repeated sequences or duplicate results. |
+| **Measurement** | Important actions are pushed to `window.dataLayer` for later analytics integration. |
+| **Motion** | Animations rely mainly on `transform` and `opacity`, with reduced-motion support. |
 
-Campaign content is loaded from [`config.json`](config.json), including:
+### Dynamic configuration
+
+The HTML contains the semantic structure, JavaScript controls behavior, and CSS handles presentation and motion.
+
+Campaign-specific content is kept in [`config.json`](config.json), including:
 
 - A/B headlines.
 - Teams, badges and match details.
 - Prediction percentages and verdict copy.
-- Casino symbols, outcomes and reward mappings.
+- Casino symbols, reel outcomes and reward mappings.
 - CTA labels and destinations.
 
-The HTML provides the structure. JavaScript controls state and behavior. CSS handles layout and animation.
+This keeps campaign content separate from the interaction logic.
 
-### Loading Gate
+### Loading and error handling
 
-Both experiences load `config.json` and start a 1.5-second timer at the same time. The page becomes interactive only after both have completed.
+Each experience loads `config.json` and starts a 1.5-second timer at the same time. It becomes interactive only after both complete.
 
-If the configuration fails to load, the interaction stays disabled and a retry state is shown.
+If configuration loading fails, the controls stay disabled and a retry state is shown instead of a partially rendered experience.
 
-### Interaction Protection
+### Interaction protection
 
-The Sports selection and Casino Spin are locked on the first valid action. State checks prevent:
+State checks prevent:
 
 - Double-clicks.
-- Repeated animation sequences.
-- Multiple result modals.
-- A second reward in the same page load.
-- Input while the page is loading or revealing a result.
-
-### A/B Headline Test
-
-The `variant` URL parameter changes only the headline. Keeping the rest of the experience identical leaves one clear test variable.
+- Input during loading or animation.
+- Repeated reveal sequences.
+- Duplicate result modals.
+- A second reward during the same page load.
 
 ### Accessibility
 
 - Semantic landmarks and real buttons.
-- Keyboard-accessible controls.
-- Visible focus styles.
+- Full keyboard interaction.
+- Visible focus states.
 - Accessible status messages.
 - Dialog focus management and focus restoration.
+- Readable contrast.
 - Reduced-motion support.
-- Readable contrast and no horizontal overflow.
+- No horizontal overflow at mobile widths.
 
-### Measurement
-
-Key actions are pushed into `window.dataLayer`, including variant assignment, experience load, prediction selection, slot spin, result reveal and CTA click. The current layer is local and can be connected to GTM, Segment or another analytics transport later.
-
-### Performance
+### Performance choices
 
 - No third-party runtime code.
-- Local system fonts.
-- Compressed WebP assets.
-- A single 58KB sprite sheet for all Casino reel symbols.
-- Image dimensions defined in the HTML.
-- Animation based mainly on `transform` and `opacity`.
+- No external fonts.
+- Compressed WebP artwork.
+- One 58KB sprite sheet for all reel symbols.
+- Defined image dimensions to reduce layout shift.
 - Deferred JavaScript.
+- Lightweight `transform` and `opacity` animation.
 
 ---
 
-## Lighthouse QA
+## ⚡ Lighthouse Results
 
-Local Lighthouse audits were run on 24 July 2026 after the final responsive pass.
+Local Lighthouse audits were run on **24 July 2026** after the final responsive pass.
 
 | Page | Mode | Performance | Accessibility | Best Practices | SEO |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Entry | Mobile | 96 | 100 | 100 | 100 |
-| Entry | Desktop | 100 | 100 | 100 | 100 |
-| Sports | Mobile | 96 | 100 | 100 | 100 |
-| Sports | Desktop | 100 | 100 | 100 | 100 |
-| Casino | Mobile | 100 | 100 | 100 | 100 |
-| Casino | Desktop | 100 | 100 | 100 | 100 |
+| Entry | Mobile | **96** | **100** | **100** | **100** |
+| Entry | Desktop | **100** | **100** | **100** | **100** |
+| Sports | Mobile | **96** | **100** | **100** | **100** |
+| Sports | Desktop | **100** | **100** | **100** | **100** |
+| Casino | Mobile | **100** | **100** | **100** | **100** |
+| Casino | Desktop | **100** | **100** | **100** | **100** |
 
-The deployed URL should be audited again before submission because hosting headers, caching and compression can affect the final result.
+> The deployed URL should be audited again before submission because hosting headers, caching and compression can affect the final result.
 
 ---
 
-## Project Structure
+## 🗂️ Project Structure
 
 ```text
 365-ASSIGNMENT/
@@ -190,9 +237,9 @@ The deployed URL should be audited again before submission because hosting heade
 └── README.MD
 ```
 
-## Running Locally
+## ▶️ Run Locally
 
-The project fetches `config.json`, so it should be served rather than opened directly from the filesystem.
+The project fetches `config.json`, so it must be served through a local server.
 
 ```bash
 python3 -m http.server 4173
@@ -206,9 +253,7 @@ http://localhost:4173/
 
 ---
 
-## Next Steps
-
-With an additional week, I would:
+## 🧭 With More Time
 
 ### Product
 
@@ -232,7 +277,6 @@ The current implementation stays intentionally focused: two short interactions, 
 
 ---
 
-## Disclaimer
+## ℹ️ Disclaimer
 
-This is a frontend demonstration. It does not perform real betting or Casino activity and does not issue real rewards.
-# 365-assignment
+This is a frontend demonstration. It does not perform real betting or casino activity and does not issue real rewards.
