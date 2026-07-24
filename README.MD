@@ -10,7 +10,7 @@
 ![Mobile First](https://img.shields.io/badge/Design-Mobile--first-22C55E?style=flat-square)
 ![No Frameworks](https://img.shields.io/badge/Dependencies-None-111827?style=flat-square)
 
-[Live Demo](#-live-demo) · [Concepts](#-the-concepts) · [Research](#-research-and-product-direction) · [Technical Approach](#-technical-approach) · [Lighthouse](#-lighthouse-results)
+[Live Demo](#-live-demo) · [Concepts](#-the-concepts) · [Strategy](#-strategy--competitors) · [Technical Approach](#-technical-approach) · [Next Steps](#-next-steps)
 
 </div>
 
@@ -35,14 +35,14 @@ The project is built with HTML, modern CSS and Vanilla JavaScript. It has no fra
 
 ## 🔗 Live Demo
 
-> The production URL will be added here before submission.
+### [Open the live site →](https://365-assignment.vercel.app/)
 
 ### Available routes
 
 | Experience | Default | Variant A | Variant B |
 | --- | --- | --- | --- |
-| ⚽ Crowd Call | [`/sports/`](sports/) | `/sports/?variant=A` | `/sports/?variant=B` |
-| 🎰 Diamond Drop | [`/casino/`](casino/) | `/casino/?variant=A` | `/casino/?variant=B` |
+| ⚽ Crowd Call | [Open](https://365-assignment.vercel.app/sports/) | [Open A](https://365-assignment.vercel.app/sports/?variant=A) | [Open B](https://365-assignment.vercel.app/sports/?variant=B) |
+| 🎰 Diamond Drop | [Open](https://365-assignment.vercel.app/casino/) | [Open A](https://365-assignment.vercel.app/casino/?variant=A) | [Open B](https://365-assignment.vercel.app/casino/?variant=B) |
 
 Variant A is used when the URL parameter is missing or invalid.
 
@@ -95,7 +95,7 @@ Each interaction can be completed only once per page load.
 
 ---
 
-## 🔍 Research and Product Direction
+## 🔍 Strategy & Competitors
 
 I reviewed sportsbook prediction products, free-to-play sports games and casino reward mechanics. I focused on the first interaction, the amount of friction before participation and the transition from engagement to conversion.
 
@@ -190,7 +190,7 @@ State checks prevent:
 
 ## ⚡ Lighthouse Results
 
-Local Lighthouse audits were run on **24 July 2026** after the final responsive pass.
+Local Lighthouse audits were run on **24 July 2026** before deployment, after the final responsive pass.
 
 | Page | Mode | Performance | Accessibility | Best Practices | SEO |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -200,8 +200,6 @@ Local Lighthouse audits were run on **24 July 2026** after the final responsive 
 | Sports | Desktop | **100** | **100** | **100** | **100** |
 | Casino | Mobile | **100** | **100** | **100** | **100** |
 | Casino | Desktop | **100** | **100** | **100** | **100** |
-
-> The deployed URL should be audited again before submission because hosting headers, caching and compression can affect the final result.
 
 ---
 
@@ -253,27 +251,27 @@ http://localhost:4173/
 
 ---
 
-## 🧭 With More Time
+## 🧭 Next Steps
 
-### Product
+With one additional week, I would focus on turning the two prototypes into measurable, production-ready growth experiments. I would start with real data and measurement, then complete the campaign states, validate the experience with users and finish with production hardening.
 
-- Connect Crowd Call to live match and audience data.
-- Add eligibility, expired-offer and already-participated states.
-- Test the direct and curiosity-led headlines with real traffic.
-- Test reward framing and CTA copy.
-- Run short mobile usability sessions.
-- Add responsible-gaming and regional campaign content where required.
+### Product features
 
-### Technical
+1. **Connect live data** — replace the simulated match, audience percentages and rewards with live campaign or API data.
+2. **Complete the campaign journey** — add eligibility, expired-offer and already-participated states so every user receives a clear outcome.
+3. **Run the experiments** — send real traffic to both headline variants and compare interaction rate, completion rate and CTA clicks.
+4. **Test the offer framing** — compare CTA copy, reward presentation and the timing of the result reveal.
+5. **Validate with users** — run short mobile usability sessions and add the required regional and responsible-gaming content.
 
-- Add schema validation for `config.json`.
-- Connect the analytics layer to a real endpoint.
-- Add anonymous experiment assignment and reporting.
-- Add automated interaction, accessibility and visual-regression tests.
-- Add asset fingerprinting and production cache policies.
-- Test on slower mobile networks and low-end devices.
+### Technical optimizations
 
-The current implementation stays intentionally focused: two short interactions, one result per concept and one clear next step.
+1. **Validate the configuration** — add schema validation so incomplete campaign data fails safely before rendering.
+2. **Complete analytics integration** — connect `window.dataLayer` to the production analytics stack and persist anonymous variant assignment.
+3. **Automate QA** — add interaction, accessibility and visual-regression tests for both concepts and variants.
+4. **Improve delivery** — add asset fingerprinting, production cache policies and monitoring for failed configuration requests.
+5. **Test real-world conditions** — verify the experiences on low-end devices, slower mobile networks and the final production domain.
+
+The current version intentionally stays focused on the assignment scope: two short interactions, one result per concept and one clear next step.
 
 ---
 
