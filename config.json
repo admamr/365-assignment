@@ -1,0 +1,174 @@
+{
+  "sports": {
+    "headlines": {
+      "A": "Make Your Matchday Call",
+      "B": "One Match. One Pick. Can You Read the Crowd?"
+    },
+    "eyebrow": "Crowd Call",
+    "question": "Who will win?",
+    "interactionHint": "Choose an outcome to lock your prediction.",
+    "match": {
+      "competition": "European Cup",
+      "date": "12 August 2026",
+      "time": "20:00",
+      "dateTime": "2026-08-12T20:00:00",
+      "teamA": {
+        "name": "Real Madrid",
+        "shortName": "RMA",
+        "badge": "../assets/images/Real_Madrid_CF.svg"
+      },
+      "teamB": {
+        "name": "Manchester City",
+        "shortName": "MCI",
+        "badge": "../assets/images/Manchester_City_FC_badge.svg"
+      }
+    },
+    "drawLabel": "Draw",
+    "reveal": {
+      "loadingLabel": "Reading the crowd...",
+      "modalEyebrow": "Crowd Verdict",
+      "modalTitle": "Prediction Locked"
+    },
+    "audienceTitle": "How everyone voted",
+    "audiencePercentages": {
+      "teamA": 52,
+      "draw": 18,
+      "teamB": 30
+    },
+    "feedback": {
+      "teamA": "You backed Real Madrid.",
+      "draw": "You predicted a draw.",
+      "teamB": "You backed Manchester City."
+    },
+    "verdict": {
+      "majority": {
+        "label": "With the crowd",
+        "message": "{pct}% of fans made the same prediction."
+      },
+      "contrarian": {
+        "label": "Against the crowd",
+        "message": "Only {pct}% of fans made the same prediction. Bold call."
+      }
+    },
+    "cta": {
+      "label": "View Match Offer",
+      "url": "../index.html"
+    }
+  },
+  "casino": {
+    "headlines": {
+      "A": "Take Your Free Spin",
+      "B": "Three Reels. One Drop. What Will You Land?"
+    },
+    "eyebrow": "Diamond Drop",
+    "interaction": {
+      "instruction": "Tap Spin to set the reels in motion and reveal today's reward.",
+      "readyHint": "One free spin is ready.",
+      "spinningHint": "Reels in motion...",
+      "spinLabel": "Spin",
+      "spinningLabel": "Spinning"
+    },
+    "machine": {
+      "title": "Diamond Drop",
+      "subtitle": "One free spin",
+      "image": "../assets/images/slot-machine-cabinet.webp",
+      "symbolSprite": "../assets/images/slot-symbols.webp",
+      "initialSymbols": ["cherry", "bell", "seven"]
+    },
+    "readouts": {
+      "creditsLabel": "Credits",
+      "creditsStart": "1",
+      "winningsLabel": "Winnings",
+      "winningsStart": "0",
+      "betLabel": "Bet",
+      "betValue": "Free",
+      "betInPlay": "In play"
+    },
+    "symbols": [
+      {
+        "id": "cherry",
+        "label": "Cherries",
+        "kind": "cherry",
+        "spritePosition": "0% 0%"
+      },
+      {
+        "id": "bell",
+        "label": "Golden Bell",
+        "kind": "bell",
+        "spritePosition": "100% 0%"
+      },
+      {
+        "id": "diamond",
+        "label": "Diamond",
+        "kind": "diamond",
+        "spritePosition": "0% 100%"
+      },
+      {
+        "id": "seven",
+        "label": "Seven",
+        "kind": "seven",
+        "spritePosition": "100% 100%"
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "triple-seven",
+        "label": "Triple Sevens",
+        "reelSymbols": ["seven", "seven", "seven"],
+        "rewardId": "reward-1"
+      },
+      {
+        "id": "diamond-line",
+        "label": "Diamond Line",
+        "reelSymbols": ["diamond", "diamond", "diamond"],
+        "rewardId": "reward-2"
+      },
+      {
+        "id": "cherry-line",
+        "label": "Cherry Line",
+        "reelSymbols": ["cherry", "cherry", "cherry"],
+        "rewardId": "reward-3"
+      },
+      {
+        "id": "lucky-mix",
+        "label": "Lucky Mix",
+        "reelSymbols": ["cherry", "bell", "diamond"],
+        "rewardId": "reward-4"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward-1",
+        "title": "25% Casino Bonus",
+        "description": "Triple sevens unlocked today's top bonus.",
+        "winningsValue": "25% Bonus"
+      },
+      {
+        "id": "reward-2",
+        "title": "10 Free Spins",
+        "description": "The diamond line unlocked ten free spins.",
+        "winningsValue": "10 Spins"
+      },
+      {
+        "id": "reward-3",
+        "title": "5 Free Spins",
+        "description": "A line of cherries unlocked five free spins.",
+        "winningsValue": "5 Spins"
+      },
+      {
+        "id": "reward-4",
+        "title": "3 Free Spins",
+        "description": "Your lucky mix unlocked three free spins.",
+        "winningsValue": "3 Spins"
+      }
+    ],
+    "result": {
+      "modalEyebrow": "Reward Revealed",
+      "modalTitle": "The Reels Have Spoken"
+    },
+    "cta": {
+      "label": "Claim Your Reward",
+      "url": "../index.html"
+    }
+  }
+}

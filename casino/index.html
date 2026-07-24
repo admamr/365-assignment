@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A mobile-first interactive slot-machine reward experience."
+    />
+    <title>Diamond Drop · Casino Concept</title>
+    <link
+      rel="preload"
+      href="../assets/images/slot-machine-cabinet.webp"
+      as="image"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      href="../assets/images/slot-symbols.webp"
+      as="image"
+      type="image/webp"
+    />
+    <link rel="stylesheet" href="../assets/css/core.css" />
+    <link rel="stylesheet" href="../assets/css/casino.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23120b1f'/%3E%3Cpath d='m16 5 8 11-8 11L8 16Z' fill='%23b993ff'/%3E%3Cpath d='m16 9 4 7-4 7-4-7Z' fill='%234ef0bd'/%3E%3C/svg%3E"
+    />
+  </head>
+
+  <body data-page="casino" data-state="loading">
+    <header class="site-bar">
+      <a class="brand-lockup" href="../">
+        <span class="brand-mark" aria-hidden="true">365</span>
+        <span>Growth Lab</span>
+      </a>
+
+      <a class="back-link" href="../">
+        <span aria-hidden="true">←</span>
+        All concepts
+      </a>
+    </header>
+
+    <section
+      id="loadingState"
+      class="state-panel"
+      role="status"
+      aria-live="polite"
+    >
+      <span class="spinner" aria-hidden="true"></span>
+      <p>Powering the reels…</p>
+    </section>
+
+    <section id="errorState" class="state-panel state-panel--error" role="alert" hidden>
+      <h1>Unable to load the machine</h1>
+      <p>The game data did not load correctly.</p>
+      <button id="retryButton" class="secondary-button" type="button">
+        Try again
+      </button>
+    </section>
+
+    <main id="casinoExperience" class="experience-main">
+      <article class="slot-card" aria-labelledby="casinoHeadline">
+        <div class="casino-copy">
+          <div id="casinoSymbols" class="casino-symbols" aria-hidden="true"></div>
+
+          <p id="casinoEyebrow" class="eyebrow"></p>
+          <h1 id="casinoHeadline"></h1>
+          <p id="casinoInstruction" class="experience-lede"></p>
+
+          <div class="spin-guide" aria-hidden="true">
+            <span class="spin-guide__dot"></span>
+            <span>Tap · Spin · Reveal</span>
+          </div>
+        </div>
+
+        <section class="machine-stage" aria-labelledby="machineTitle">
+          <div id="slotMachine" class="slot-machine">
+            <img
+              id="machineImage"
+              class="slot-machine__cabinet"
+              src="../assets/images/slot-machine-cabinet.webp"
+              alt=""
+              width="992"
+              height="1586"
+              fetchpriority="high"
+              decoding="async"
+            />
+
+            <div class="machine-marquee">
+              <p id="machineTitle"></p>
+              <span id="machineSubtitle"></span>
+            </div>
+
+            <div
+              id="slotReels"
+              class="slot-reels"
+              role="img"
+              aria-label="Three slot machine reels"
+            ></div>
+
+            <div class="machine-readouts" aria-label="Machine information">
+              <div class="machine-readout">
+                <span id="creditsLabel"></span>
+                <strong id="creditsValue"></strong>
+              </div>
+              <div class="machine-readout">
+                <span id="winningsLabel"></span>
+                <strong id="winningsValue"></strong>
+              </div>
+              <div class="machine-readout">
+                <span id="betLabel"></span>
+                <strong id="betValue"></strong>
+              </div>
+            </div>
+
+            <button
+              id="spinButton"
+              class="machine-spin"
+              type="button"
+              aria-describedby="machineStatus"
+              disabled
+            >
+              <span id="spinButtonLabel" class="machine-spin__label"></span>
+              <span class="machine-spin__loader" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <p id="machineStatus" class="machine-status" aria-live="polite"></p>
+        </section>
+
+        <p class="experience-disclaimer">
+          Demo experience. No real casino activity or reward is provided.
+        </p>
+      </article>
+    </main>
+
+    <section
+      id="casinoModal"
+      class="result-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="casinoModalTitle"
+      hidden
+    >
+      <div class="result-modal__scrim" data-modal-close></div>
+      <div class="result-modal__panel reward-result" tabindex="-1">
+        <button
+          class="modal-close"
+          type="button"
+          aria-label="Close reward"
+          data-modal-close
+        >
+          ×
+        </button>
+
+        <div id="resultSymbols" class="result-symbols" aria-hidden="true"></div>
+        <p id="casinoModalEyebrow" class="modal-eyebrow"></p>
+        <h2 id="casinoModalTitle"></h2>
+        <p id="outcomeLabel" class="outcome-label"></p>
+        <p id="rewardTitle" class="reward-title"></p>
+        <p id="rewardDescription" class="modal-summary"></p>
+        <a id="casinoCta" class="primary-cta" href="#"></a>
+      </div>
+    </section>
+
+    <noscript>
+      <p class="noscript-message">
+        This experience requires JavaScript to load its dynamic content.
+      </p>
+    </noscript>
+
+    <script src="../assets/js/analytics.js" defer></script>
+    <script src="../assets/js/main.js" defer></script>
+    <script src="../assets/js/casino.js" defer></script>
+  </body>
+</html>

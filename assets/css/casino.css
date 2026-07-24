@@ -1,0 +1,484 @@
+body[data-page="casino"] {
+  --accent: #b993ff;
+  --accent-2: #d85cff;
+  --accent-ink: #10081c;
+  --spin: #35e2a4;
+  --gold: #e4c68a;
+  background:
+    radial-gradient(circle at 8% 2%, rgba(140, 74, 216, 0.22), transparent 31rem),
+    radial-gradient(circle at 92% 90%, rgba(215, 75, 255, 0.15), transparent 34rem),
+    #08070d;
+}
+
+.slot-card {
+  display: grid;
+  grid-template-areas:
+    "copy"
+    "machine"
+    "note";
+}
+
+.casino-copy {
+  position: relative;
+  grid-area: copy;
+  padding: 30px 22px 26px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(185, 147, 255, 0.09), transparent 40%),
+    #14111c;
+}
+
+.casino-copy h1 {
+  max-width: 640px;
+  margin-top: 15px;
+  font-size: clamp(2.35rem, 12vw, 5rem);
+  font-weight: 850;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.casino-copy .experience-lede {
+  margin-top: 17px;
+}
+
+.casino-symbols {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  display: flex;
+  gap: 5px;
+  opacity: 0.7;
+}
+
+.casino-symbols span {
+  display: grid;
+  width: 38px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(185, 147, 255, 0.28);
+  border-radius: 9px;
+  background-color: rgba(185, 147, 255, 0.05);
+  background-image: url("../images/slot-symbols.webp");
+  background-repeat: no-repeat;
+  background-size: 200% 200%;
+}
+
+.casino-symbols span:nth-child(2) {
+  transform: translateY(7px);
+  border-color: rgba(216, 92, 255, 0.32);
+}
+
+.spin-guide {
+  display: inline-flex;
+  min-height: 40px;
+  margin-top: 25px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 13px;
+  border: 1px solid rgba(185, 147, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(185, 147, 255, 0.055);
+  color: #d9c5f7;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.spin-guide__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--spin);
+  box-shadow: 0 0 0 5px rgba(53, 226, 164, 0.1);
+}
+
+.machine-stage {
+  position: relative;
+  grid-area: machine;
+  display: grid;
+  min-height: 610px;
+  place-items: center;
+  overflow: hidden;
+  padding: 24px 12px 26px;
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(135, 74, 218, 0.2), transparent 42%),
+    linear-gradient(145deg, #160e24, #09090d 70%);
+}
+
+.machine-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(185, 147, 255, 0.2) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.16;
+}
+
+.slot-machine {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 370px);
+  aspect-ratio: 992 / 1586;
+  filter: drop-shadow(0 26px 36px rgba(0, 0, 0, 0.5));
+}
+
+.slot-machine__cabinet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.machine-marquee {
+  position: absolute;
+  top: 7.2%;
+  right: 12%;
+  left: 12%;
+  display: flex;
+  height: 10.4%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.machine-marquee p {
+  color: #f2ecff;
+  font-size: clamp(0.98rem, 5.2vw, 1.65rem);
+  font-weight: 950;
+  line-height: 0.95;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 20px rgba(191, 139, 255, 0.5);
+}
+
+.machine-marquee span {
+  margin-top: 6px;
+  color: #cbb6e8;
+  font-size: clamp(0.52rem, 2.6vw, 0.72rem);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.slot-reels {
+  position: absolute;
+  top: 26.7%;
+  right: 10.4%;
+  left: 10.4%;
+  display: grid;
+  height: 37.3%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5%;
+}
+
+.reel-window {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(to bottom, rgba(133, 87, 178, 0.12), transparent 18%, transparent 82%, rgba(133, 87, 178, 0.12)),
+    #050407;
+}
+
+.reel-window::before,
+.reel-window::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  left: 0;
+  height: 14%;
+  pointer-events: none;
+}
+
+.reel-window::before {
+  top: 0;
+  background: linear-gradient(to bottom, #050407, transparent);
+}
+
+.reel-window::after {
+  bottom: 0;
+  background: linear-gradient(to top, #050407, transparent);
+}
+
+.reel-track {
+  position: relative;
+  z-index: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.slot-machine.is-spinning .reel-track {
+  will-change: transform;
+  filter: blur(1.2px);
+}
+
+.reel-window.is-landed .reel-track {
+  filter: none;
+}
+
+.reel-symbol {
+  display: grid;
+  width: 100%;
+  place-items: center;
+  padding: 2%;
+  color: #fff;
+}
+
+.symbol-token {
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 200% 200%;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.32));
+}
+
+.machine-readouts {
+  position: absolute;
+  top: 70%;
+  right: 11.7%;
+  left: 11.7%;
+  display: grid;
+  height: 6.8%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5%;
+}
+
+.machine-readout {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #d8cae9;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.machine-readout span {
+  font-size: clamp(0.42rem, 2vw, 0.62rem);
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.machine-readout strong {
+  max-width: 100%;
+  margin-top: 2px;
+  overflow: hidden;
+  color: #fff;
+  font-size: clamp(0.62rem, 3.1vw, 0.95rem);
+  font-weight: 900;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.machine-spin {
+  position: absolute;
+  top: 80.4%;
+  left: 70.25%;
+  display: grid;
+  width: 20.5%;
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #f2fffa;
+  font-size: clamp(0.58rem, 3vw, 0.88rem);
+  font-weight: 950;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.48);
+  transition:
+    transform 150ms ease,
+    filter 150ms ease;
+}
+
+.machine-spin:not(:disabled):hover {
+  transform: scale(1.035);
+  filter: brightness(1.18);
+}
+
+.machine-spin:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+.machine-spin:disabled {
+  cursor: default;
+}
+
+.machine-spin__label {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  line-height: 1;
+  transition: opacity 120ms ease;
+}
+
+.machine-spin__loader {
+  width: 28%;
+  aspect-ratio: 1;
+  border: 2px solid rgba(255, 255, 255, 0.32);
+  border-top-color: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slot-machine.is-spinning .machine-spin__label {
+  opacity: 0;
+}
+
+.slot-machine.is-spinning .machine-spin__loader {
+  opacity: 1;
+  animation: slot-button-loader 650ms linear infinite;
+}
+
+.machine-status {
+  position: relative;
+  z-index: 1;
+  min-height: 1.5em;
+  margin-top: 14px;
+  color: #c9b8dc;
+  font-size: 0.75rem;
+  font-weight: 750;
+  text-align: center;
+}
+
+.experience-disclaimer {
+  grid-area: note;
+}
+
+/* Result modal */
+
+.reward-result {
+  overflow: hidden;
+  border-color: rgba(185, 147, 255, 0.46);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(185, 147, 255, 0.22), transparent 42%),
+    #17111f;
+  text-align: center;
+  box-shadow:
+    0 26px 80px rgba(0, 0, 0, 0.62),
+    inset 0 0 0 2px rgba(185, 147, 255, 0.18);
+}
+
+.result-symbols {
+  display: flex;
+  min-height: 76px;
+  margin: 2px auto 20px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.result-symbols .reel-symbol {
+  width: 68px;
+  height: 68px !important;
+  padding: 2px;
+  border: 1px solid rgba(185, 147, 255, 0.24);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.result-symbols .symbol-token {
+  width: 100%;
+  height: 100%;
+}
+
+.outcome-label {
+  margin-top: 17px;
+  color: #d7c7ef;
+  font-size: 0.75rem;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.reward-title {
+  margin-top: 10px;
+  color: #c7a7ff;
+  font-size: clamp(1.8rem, 9vw, 2.7rem);
+  font-weight: 950;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.reward-result .primary-cta {
+  margin-top: 26px;
+  background: linear-gradient(135deg, #b993ff, #dc66f2);
+  color: #10081c;
+}
+
+@keyframes slot-button-loader {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (max-width: 350px) {
+  .machine-stage {
+    min-height: 550px;
+    padding-inline: 7px;
+  }
+
+  .slot-machine {
+    width: min(100%, 330px);
+  }
+
+  .casino-symbols {
+    right: 13px;
+  }
+}
+
+@media (min-width: 720px) {
+  .casino-copy {
+    padding: 44px 38px 36px;
+  }
+
+  .machine-stage {
+    min-height: 760px;
+    padding: 32px 36px 30px;
+  }
+
+  .slot-machine {
+    width: min(100%, 430px);
+  }
+}
+
+@media (min-width: 940px) {
+  .slot-card {
+    grid-template-areas:
+      "copy machine"
+      "note note";
+    grid-template-columns: 0.82fr 1.18fr;
+  }
+
+  .casino-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: 58px 44px;
+  }
+
+  .casino-copy h1 {
+    font-size: clamp(3.5rem, 5.8vw, 5.25rem);
+  }
+
+  .casino-symbols {
+    top: 28px;
+    right: 26px;
+  }
+
+  .machine-stage {
+    min-height: 760px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
